@@ -20,6 +20,7 @@ export default defineConfig([
     rules: {
       "no-unused-vars": "off",
       "react/no-props-types": "off",
+      // "jsx-a11y/alt-text": "off",
     },
   },
 ]);
