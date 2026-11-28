@@ -1,59 +1,136 @@
 import "./App.css";
-import { Routes, Route, Link, useNavigate } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import Diary from "./pages/Diary.jsx";
 import New from "./pages/New.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Edit from "./pages/Edit.jsx";
+import { createContext, useMemo, useReducer, useRef } from "react";
+import { Routes, Route } from "react-router-dom";
+import { ActionType } from "./constants/ActionType.js";
 
-import { getEmotionImage } from "./utils/get-emotion-image.js";
-import Button from "./components/Button.jsx";
-import ButtonType from "./constants/ButtonType.js";
-import Header from "./components/Header.jsx";
+const mockData = [
+  {
+    id: 1,
+    emotionId: 1,
+    content: "오늘의 일기 1번",
+    createdDate: Date.now(),
+    updatedDate: Date.now(),
+  },
+  {
+    id: 2,
+    emotionId: 2,
+    content: "오늘의 일기 2번",
+    createdDate: Date.now(),
+    updatedDate: Date.now(),
+  },
+  {
+    id: 3,
+    emotionId: 3,
+    content: "오늘의 일기 3번",
+    createdDate: Date.now(),
+    updatedDate: Date.now(),
+  },
+];
+
+const mockMaxId = mockData.reduce(
+  (accMax, curr) => Math.max(accMax, curr.id),
+  0,
+);
+
+function reducer(state, action) {
+  switch (action.type) {
+    case ActionType.CREATE: {
+      return [action.data, ...state];
+    }
+    case ActionType.UPDATE: {
+      return state.map((it) => {
+        return String(it.id) === String(action.data.id)
+          ? { ...it, ...action.data }
+          : it;
+      });
+    }
+    case ActionType.DELETE: {
+      return state.filter((it) => String(it.id) !== String(action.data.id));
+    }
+    default:
+      return state;
+  }
+}
+
+export const StateContext = createContext([]);
+export const DispatchContext = createContext({});
 
 function App() {
-  const nav = useNavigate();
+  const [data, dispatch] = useReducer(reducer, mockData);
+  const idRef = useRef(mockMaxId + 1);
 
-  const onClickNewPageButton = () => {
-    void nav("/new");
+  const onCreateDiary = ({ emotionId, content, createdDate = Date.now() }) => {
+    dispatch({
+      type: ActionType.CREATE,
+      data: {
+        id: idRef.current++,
+        emotionId,
+        content,
+        createdDate,
+        updatedDate: createdDate,
+      },
+    });
   };
 
+  const onUpdateDiary = (id, updateProps = {}) => {
+    dispatch({
+      type: ActionType.UPDATE,
+      data: {
+        ...updateProps,
+        id: id,
+        updatedDate: Date.now(),
+      },
+    });
+  };
+
+  const onDeleteDiary = (id) => {
+    dispatch({
+      type: ActionType.DELETE,
+      data: {
+        id: id,
+      },
+    });
+  };
+
+  const memoizedDispatch = useMemo(() => {
+    return {
+      onCreateDiary,
+      onUpdateDiary,
+      onDeleteDiary,
+    };
+  }, []);
+
   return (
-    <>
-      <Header
-        title={"Header"}
-        leftChild={<Button text={"Left"} />}
-        rightChild={<Button text={"Right"} />}
-      />
-      <Button
-        text={"123"}
-        onClick={() => {
-          console.log(`${ButtonType.DEFAULT} Button Clicked`);
-        }}
-      />
+    <StateContext.Provider value={data}>
+      <DispatchContext value={memoizedDispatch}>
+        <button
+          onClick={() => onCreateDiary({ emotionId: 1, content: "Hello" })}
+        >
+          일기 추가 테스트
+        </button>
 
-      <Button
-        text={"123"}
-        type={ButtonType.POSITIVE}
-        onClick={() => {
-          console.log(`${ButtonType.POSITIVE} Button Clicked`);
-        }}
-      />
+        <button
+          onClick={() => onUpdateDiary(1, { emotionId: 2, content: "???" })}
+        >
+          일기 수정 테스트
+        </button>
 
-      <Button
-        text={"123"}
-        type={ButtonType.NEGATIVE}
-        onClick={() => {
-          console.log(`${ButtonType.NEGATIVE} Button Clicked`);
-        }}
-      />
+        <button onClick={() => onDeleteDiary(1)}>일기 삭제 테스트</button>
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/diary/:id" element={<Diary />} />
-        <Route path="/new" element={<New />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/diary/:id" element={<Diary />} />
+          <Route path="/new" element={<New />} />
+          <Route path="/edit/:id" element={<Edit />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </DispatchContext>
+    </StateContext.Provider>
   );
 }
 
