@@ -1,19 +1,20 @@
 import React from "react";
-import { useSearchParams } from "react-router-dom";
+import Header from "../components/Header.jsx";
+import Button from "../components/Button.jsx";
+import DiaryList from "../components/DiaryList.jsx";
+import { toLocalDateString_YYYY_MM } from "../utils/dateUtils.js";
 
 const Home = () => {
-  const [params, setParams] = useSearchParams();
-
   return (
-    <>
-      <div>{params.get("value")} Home</div>
-      <button
-        hidden
-        onClick={() => setParams({ value: params.get("value"), lang: "ko" })}
-      >
-        test
-      </button>
-    </>
+    <div>
+      <Header
+        title={toLocalDateString_YYYY_MM(new Date("2026-10-01").getTime())}
+        leftChild={<Button text={"<"} onClick={() => {}} />}
+        rightChild={<Button text={">"} onClick={() => {}} />}
+      />
+
+      <DiaryList />
+    </div>
   );
 };
 

@@ -108,20 +108,6 @@ function App() {
   return (
     <StateContext.Provider value={data}>
       <DispatchContext value={memoizedDispatch}>
-        <button
-          onClick={() => onCreateDiary({ emotionId: 1, content: "Hello" })}
-        >
-          일기 추가 테스트
-        </button>
-
-        <button
-          onClick={() => onUpdateDiary(1, { emotionId: 2, content: "???" })}
-        >
-          일기 수정 테스트
-        </button>
-
-        <button onClick={() => onDeleteDiary(1)}>일기 삭제 테스트</button>
-
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/diary/:id" element={<Diary />} />
