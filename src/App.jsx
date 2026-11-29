@@ -121,7 +121,7 @@ function App() {
 
   return (
     <StateContext.Provider value={data}>
-      <DispatchContext value={memoizedDispatch}>
+      <DispatchContext.Provider value={memoizedDispatch}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/diary/:id" element={<Diary />} />
@@ -129,7 +129,7 @@ function App() {
           <Route path="/edit/:id" element={<Edit />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </DispatchContext>
+      </DispatchContext.Provider>
     </StateContext.Provider>
   );
 }

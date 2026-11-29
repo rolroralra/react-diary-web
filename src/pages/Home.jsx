@@ -1,12 +1,8 @@
-import React, { useContext, useMemo, useReducer, useState } from "react";
+import React, { useContext, useMemo, useReducer } from "react";
 import Header from "../components/Header.jsx";
 import Button from "../components/Button.jsx";
 import DiaryList from "../components/DiaryList.jsx";
-import {
-  addMonth,
-  compareDate_YYYY_MM,
-  toLocalDateString_YYYY_MM,
-} from "../utils/dateUtils.js";
+import DateUtils from "../utils/dateUtils.js";
 import { StateContext } from "../App.jsx";
 
 const reducer = (state, action) => {
@@ -14,7 +10,7 @@ const reducer = (state, action) => {
     return state;
   }
 
-  return addMonth(state, action.data);
+  return DateUtils.addMonth(state, action.data);
 };
 
 const Home = () => {
@@ -23,7 +19,7 @@ const Home = () => {
 
   const monthlyDiaryList = useMemo(() => {
     return diaryList.filter((diary) =>
-      compareDate_YYYY_MM(diary.createdDate, pivotDate),
+      DateUtils.compareDate_YYYY_MM(diary.createdDate, pivotDate),
     );
   }, [pivotDate, diaryList]);
 
@@ -38,7 +34,7 @@ const Home = () => {
   return (
     <div>
       <Header
-        title={toLocalDateString_YYYY_MM(pivotDate)}
+        title={DateUtils.toLocalDateString_YYYY_MM(pivotDate)}
         leftChild={<Button text={"<"} onClick={onDecreaseMonth} />}
         rightChild={<Button text={">"} onClick={onIncreaseMonth} />}
       />

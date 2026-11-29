@@ -10,11 +10,11 @@ class DiarySortType {
   static LATEST = "latest";
   static OLDEST = "oldest";
 
-  static latestCompare(a, b) {
+  static compareByLatest(a, b) {
     return Number(b.createdDate) - Number(a.createdDate);
   }
 
-  static oldestCompare(a, b) {
+  static compareByOldest(a, b) {
     return Number(a.createdDate) - Number(b.createdDate);
   }
 }
@@ -27,9 +27,9 @@ const DiaryList = ({ diaryList }) => {
     const sortedList = [...diaryList];
     switch (sortType) {
       case DiarySortType.LATEST:
-        return sortedList.toSorted(DiarySortType.latestCompare);
+        return sortedList.toSorted(DiarySortType.compareByLatest);
       case DiarySortType.OLDEST:
-        return sortedList.toSorted(DiarySortType.oldestCompare);
+        return sortedList.toSorted(DiarySortType.compareByOldest);
       default:
         return sortedList;
     }
