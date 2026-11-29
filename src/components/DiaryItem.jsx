@@ -1,7 +1,7 @@
 import "./DiaryItem.css";
 
 import React from "react";
-import { getEmotionImage } from "../utils/get-emotion-image.js";
+import EmotionUtils from "../utils/emotionUtils.js";
 import DateUtils from "../utils/dateUtils.js";
 import Button from "./Button.jsx";
 import { useNavigate } from "react-router-dom";
@@ -15,7 +15,10 @@ const DiaryItem = ({ id, emotionId, content, createdDate, updatedDate }) => {
         className={`img_section img_section_${emotionId}`}
         onClick={() => navigate(`/diary/${id}`)}
       >
-        <img src={getEmotionImage(emotionId)} alt={`emotion-${emotionId}`} />
+        <img
+          src={EmotionUtils.getEmotionById(emotionId)}
+          alt={`emotion-${emotionId}`}
+        />
       </div>
       <div className="info_section" onClick={() => navigate(`/diary/${id}`)}>
         <div className="created_date">

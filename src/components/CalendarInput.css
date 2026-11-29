@@ -1,0 +1,8 @@
+.CalendarInput input[type="date"] {
+  background-color: rgb(236, 236, 236);
+  padding: 10px 20px;
+  font-size: 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
