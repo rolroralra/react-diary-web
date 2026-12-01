@@ -14,6 +14,25 @@ class DateUtils {
     });
   }
 
+  static toDateString(timestamp) {
+    return new Date(timestamp).toISOString().split("T")[0];
+  }
+
+  static toDateString_YYYYMM(timestamp) {
+    const date = new Date(timestamp);
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    return `${year}${month}`;
+  }
+
+  static parseYYYYMM(dateString) {
+    const match = /^(\d{4})(0[1-9]|1[0-2])$/.exec(dateString ?? "");
+    if (!match) return null;
+
+    const [, y, m] = match;
+    return new Date(Number(y), Number(m) - 1, 1);
+  }
+
   static compareDate_YYYY_MM(date1, date2) {
     const d1 = new Date(date1);
     const d2 = new Date(date2);

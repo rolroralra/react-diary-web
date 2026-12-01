@@ -4,6 +4,7 @@ import Button from "../components/Button.jsx";
 import DiaryList from "../components/DiaryList.jsx";
 import DateUtils from "../utils/dateUtils.js";
 import { StateContext } from "../App.jsx";
+import { useSearchParams } from "react-router-dom";
 
 const reducer = (state, action) => {
   if (Math.abs(action?.data) !== 1) {
@@ -14,8 +15,12 @@ const reducer = (state, action) => {
 };
 
 const Home = () => {
+  const [searchParams] = useSearchParams();
   const diaryList = useContext(StateContext);
-  const [pivotDate, dispatchPivotDate] = useReducer(reducer, new Date());
+  const [pivotDate, dispatchPivotDate] = useReducer(
+    reducer,
+    DateUtils.parseYYYYMM(searchParams.get("q")) ?? new Date(),
+  );
 
   const monthlyDiaryList = useMemo(() => {
     return diaryList.filter((diary) =>

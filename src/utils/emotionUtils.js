@@ -24,11 +24,11 @@ export default class EmotionUtils {
 
   static getAllEmotions() {
     return [
-      { id: 1, name: "완전 좋음", img: emotion1 },
-      { id: 2, name: "좋음", img: emotion2 },
-      { id: 3, name: "보통", img: emotion3 },
-      { id: 4, name: "나쁨", img: emotion4 },
-      { id: 5, name: "끔찍함", img: emotion5 },
+      { id: 1, name: "완전 좋음", img: emotion1, color: "rgb(100, 201, 100)" },
+      { id: 2, name: "좋음", img: emotion2, color: "rgb(157, 215, 114)" },
+      { id: 3, name: "보통", img: emotion3, color: "rgb(253, 206, 23)" },
+      { id: 4, name: "나쁨", img: emotion4, color: "rgb(253, 132, 70)" },
+      { id: 5, name: "끔찍함", img: emotion5, color: "rgb(253, 86, 95)" },
     ];
   }
 }
