@@ -1,9 +1,9 @@
 import "./App.css";
-import Home from "./pages/Home.jsx";
-import Diary from "./pages/Diary.jsx";
-import New from "./pages/New.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import DiaryDetailPage from "./pages/DiaryDetailPage.jsx";
+import NewPage from "./pages/NewPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import Edit from "./pages/Edit.jsx";
+import EditPage from "./pages/EditPage.jsx";
 import { createContext, useMemo, useReducer, useRef } from "react";
 import { Routes, Route } from "react-router-dom";
 import { ActionType } from "./constants/ActionType.js";
@@ -13,35 +13,35 @@ const mockData = [
     id: 1,
     emotionId: 1,
     content: "오늘의 일기 1번",
-    createdDate: new Date("2026-10-01").getTime(),
+    createdDate: new Date("2026-11-01").getTime(),
     updatedDate: Date.now(),
   },
   {
     id: 2,
     emotionId: 2,
     content: "오늘의 일기 2번",
-    createdDate: new Date("2026-11-01").getTime(),
+    createdDate: new Date("2026-12-01").getTime(),
     updatedDate: Date.now(),
   },
   {
     id: 3,
     emotionId: 3,
     content: "오늘의 일기 3번",
-    createdDate: new Date("2026-11-21").getTime(),
+    createdDate: new Date("2026-12-21").getTime(),
     updatedDate: Date.now(),
   },
   {
     id: 4,
     emotionId: 4,
     content: "오늘의 일기 4번",
-    createdDate: new Date("2026-10-11").getTime(),
+    createdDate: new Date("2026-11-11").getTime(),
     updatedDate: Date.now(),
   },
   {
     id: 5,
     emotionId: 5,
     content: "오늘의 일기 5번",
-    createdDate: new Date("2026-10-05").getTime(),
+    createdDate: new Date("2026-11-05").getTime(),
     updatedDate: Date.now(),
   },
 ];
@@ -123,10 +123,10 @@ function App() {
     <StateContext.Provider value={data}>
       <DispatchContext.Provider value={memoizedDispatch}>
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/diary/:id" element={<Diary />} />
-          <Route path="/new" element={<New />} />
-          <Route path="/edit/:id" element={<Edit />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/diary/:id" element={<DiaryDetailPage />} />
+          <Route path="/new" element={<NewPage />} />
+          <Route path="/edit/:id" element={<EditPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </DispatchContext.Provider>

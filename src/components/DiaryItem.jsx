@@ -16,7 +16,7 @@ const DiaryItem = ({ id, emotionId, content, createdDate, updatedDate }) => {
         onClick={() => navigate(`/diary/${id}`)}
       >
         <img
-          src={EmotionUtils.getEmotionById(emotionId)}
+          src={EmotionUtils.getEmotionImageById(emotionId)}
           alt={`emotion-${emotionId}`}
         />
       </div>

@@ -14,7 +14,7 @@ const reducer = (state, action) => {
   return DateUtils.addMonth(state, action.data);
 };
 
-const Home = () => {
+const HomePage = () => {
   const [searchParams] = useSearchParams();
   const diaryList = useContext(StateContext);
   const [pivotDate, dispatchPivotDate] = useReducer(
@@ -49,4 +49,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default HomePage;

@@ -1,8 +1,8 @@
-import "./Editor.css";
+import "./DiaryTextArea.css";
 
 import React, { useState } from "react";
 
-const Editor = ({ text = "", onChangeDiaryContent }) => {
+const DiaryTextArea = ({ text = "", onChangeDiaryContent }) => {
   const [currentText, setcurrentText] = useState(text);
   const onChangeTextArea = (e) => {
     setcurrentText(e.target.value);
@@ -20,4 +20,4 @@ const Editor = ({ text = "", onChangeDiaryContent }) => {
   );
 };
 
-export default Editor;
+export default DiaryTextArea;

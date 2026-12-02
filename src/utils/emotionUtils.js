@@ -5,7 +5,7 @@ import emotion4 from "../assets/emotion4.png";
 import emotion5 from "../assets/emotion5.png";
 
 export default class EmotionUtils {
-  static getEmotionById(emotionId) {
+  static getEmotionImageById(emotionId) {
     switch (emotionId) {
       case 1:
         return emotion1;
@@ -20,6 +20,12 @@ export default class EmotionUtils {
       default:
         return null;
     }
+  }
+
+  static getEmotionById(emotionId) {
+    return EmotionUtils.getAllEmotions().find(
+      (emotion) => emotion.id === emotionId,
+    );
   }
 
   static getAllEmotions() {
