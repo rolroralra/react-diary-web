@@ -5,6 +5,7 @@ import DiaryList from "../components/DiaryList.jsx";
 import DateUtils from "../utils/dateUtils.js";
 import { StateContext } from "../App.jsx";
 import { useSearchParams } from "react-router-dom";
+import usePageTitle from "../hooks/usePageTitle.jsx";
 
 const reducer = (state, action) => {
   if (Math.abs(action?.data) !== 1) {
@@ -21,6 +22,8 @@ const HomePage = () => {
     reducer,
     DateUtils.parseYYYYMM(searchParams.get("q")) ?? new Date(),
   );
+
+  usePageTitle("감정 일기장")
 
   const monthlyDiaryList = useMemo(() => {
     return diaryList.filter((diary) =>

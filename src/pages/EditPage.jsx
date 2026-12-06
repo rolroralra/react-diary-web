@@ -7,6 +7,7 @@ import { DispatchContext } from "../App.jsx";
 import DateUtils from "../utils/dateUtils.js";
 import DiaryEditor from "../components/DiaryEditor.jsx";
 import useDiaryState from "../hooks/useDiaryState.jsx";
+import usePageTitle from "../hooks/usePageTitle.jsx";
 
 const EditPage = () => {
   const { id } = useParams();
@@ -14,6 +15,8 @@ const EditPage = () => {
   const [diary] = useDiaryState(id);
 
   const navigate = useNavigate();
+
+  usePageTitle(`${id}번 일기 수정하기`);
 
   if (!diary) {
     // 삭제 직후 리렌더에서는 diary가 없는 게 정상이므로 alert 없이 종료

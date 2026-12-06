@@ -5,6 +5,7 @@ import Button from "../components/Button.jsx";
 import useDiaryState from "../hooks/useDiaryState.jsx";
 import DateUtils from "../utils/dateUtils.js";
 import DiaryViewer from "../components/DiaryViewer.jsx";
+import usePageTitle from "../hooks/usePageTitle.jsx";
 
 const DiaryDetailPage = () => {
   const params = useParams();
@@ -12,6 +13,8 @@ const DiaryDetailPage = () => {
   const [diary] = useDiaryState(params.id);
 
   const navigate = useNavigate();
+
+  usePageTitle(`${params.id}번 일기`)
 
   return (
     <div>

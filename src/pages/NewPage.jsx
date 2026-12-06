@@ -4,9 +4,12 @@ import Button from "../components/Button.jsx";
 import { useNavigate } from "react-router-dom";
 import DiaryEditor from "../components/DiaryEditor.jsx";
 import { DispatchContext } from "../App.jsx";
+import usePageTitle from "../hooks/usePageTitle.jsx";
 
 const NewPage = () => {
   const navigate = useNavigate();
+
+  usePageTitle("새 일기 쓰기");
 
   const { onCreateDiary } = useContext(DispatchContext);
   return (
