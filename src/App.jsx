@@ -4,9 +4,18 @@ import DiaryDetailPage from "./pages/DiaryDetailPage.jsx";
 import NewPage from "./pages/NewPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import EditPage from "./pages/EditPage.jsx";
-import { createContext, useMemo, useReducer, useRef } from "react";
+import {
+  createContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
 import { Routes, Route } from "react-router-dom";
 import { ActionType } from "./constants/ActionType.js";
+import { useMount } from "react-use";
+import ArrayUtils from "./utils/arrayUtils.js";
 
 const mockData = [
   {
@@ -52,6 +61,12 @@ const mockMaxId = mockData.reduce(
 );
 
 function reducer(state, action) {
+  const nextState = reduceNextState(state, action);
+  localStorage.setItem("diaryData", JSON.stringify(nextState));
+  return nextState;
+}
+
+function reduceNextState(state, action) {
   switch (action.type) {
     case ActionType.CREATE: {
       return [action.data, ...state];
@@ -66,6 +81,9 @@ function reducer(state, action) {
     case ActionType.DELETE: {
       return state.filter((it) => String(it.id) !== String(action.data.id));
     }
+    case ActionType.INIT: {
+      return action.data;
+    }
     default:
       return state;
   }
@@ -75,8 +93,31 @@ export const StateContext = createContext([]);
 export const DispatchContext = createContext({});
 
 function App() {
-  const [data, dispatch] = useReducer(reducer, mockData);
-  const idRef = useRef(mockMaxId + 1);
+  const [isLoading, setIsLoading] = useState(true);
+  const [data, dispatch] = useReducer(reducer, []);
+  const idRef = useRef(1);
+
+  useMount(() => {
+    const diaryDataJsonString = localStorage.getItem("diaryData");
+    const diaryData = diaryDataJsonString
+      ? JSON.parse(diaryDataJsonString)
+      : mockData;
+
+    if (!Array.isArray(diaryData)) {
+      setIsLoading(false);
+      return;
+    }
+
+    dispatch({ type: ActionType.INIT, data: diaryData });
+
+    idRef.current =
+      ArrayUtils.max(
+        diaryData.map((it) => Number(it.id)),
+        0,
+      ) + 1;
+
+    setIsLoading(false);
+  });
 
   const onCreateDiary = ({ emotionId, content, createdDate = Date.now() }) => {
     dispatch({
@@ -118,6 +159,10 @@ function App() {
       onDeleteDiary,
     };
   }, []);
+
+  if (isLoading) {
+    return <div>Data Loading...</div>;
+  }
 
   return (
     <StateContext.Provider value={data}>
